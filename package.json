@@ -3,6 +3,9 @@
     "name": "sdcalculatorweb",
     "version": "1.0.0",
     "license": "MIT",
+    "engines": {
+        "node": "24.x"
+    },
     "scripts": {
         "build:tailwind": "tailwindcss build -i src/style/tailwind.css -o src/style/index.css",
         "build": "preact build",
@@ -10,7 +13,9 @@
         "dev": "preact watch",
         "lint": "eslint src",
         "test": "jest",
-        "update-types": "npx openapi-typescript \"${PREACT_APP_SUPABASE_URL}/rest/v1/?apikey=${PREACT_APP_SUPABASE_API_KEY}\" --version=2 --output src/types/supabase.ts"
+        "update-types": "npx openapi-typescript \"${PREACT_APP_SUPABASE_URL}/rest/v1/?apikey=${PREACT_APP_SUPABASE_API_KEY}\" --version=2 --output src/types/supabase.ts",
+        "prebuild": "npm run build:tailwind",
+        "postinstall": "node scripts/patch-preact-cli.cjs"
     },
     "eslintConfig": {
         "parser": "@typescript-eslint/parser",
