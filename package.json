@@ -63,5 +63,11 @@
             "<rootDir>/tests/__mocks__/browserMocks.ts",
             "<rootDir>/tests/__mocks__/setupTests.ts"
         ]
+    },
+    "overrides": {
+        "webpack": "4.47.0",
+        "cross-spawn": "7.1.2",
+        "loader-utils": "2.0.4",
+        "json5": "2.2.3"
     }
 }
