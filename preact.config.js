@@ -10,7 +10,7 @@ const purgeCSS = require("@fullhuman/postcss-purgecss");
  * @param {import('preact-cli').Helpers} helpers - object with useful helpers for working with the webpack config
  * @param {Record<string, unknown>} options - this is mainly relevant for plugins (will always be empty in the config), default to an empty object
  */
-export default (config, env, helpers, options) => {
+module.exports = (config, env, helpers, options) => {
     config.resolve.alias = {
         src: path.resolve(__dirname, "src"),
         ...config.resolve.alias,
